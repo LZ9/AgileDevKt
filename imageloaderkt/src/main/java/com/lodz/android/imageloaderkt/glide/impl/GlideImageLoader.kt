@@ -357,12 +357,15 @@ internal class GlideImageLoader internal constructor(
         this.skipMemoryCache(!bean.saveToMemoryCache)// 设置跳过内存缓存
 
         // 设置磁盘缓存
-        if (bean.isVideo) {//显示视频的第一帧需要设置为NONE
+        val diskCacheStrategy = bean.diskCacheStrategy
+        if (diskCacheStrategy != null){ //缓存策略不为空时优先使用自定义缓存策略
+            this.diskCacheStrategy(diskCacheStrategy)
+        }else if (bean.isVideo) {//显示视频的第一帧需要设置为NONE
             this.diskCacheStrategy(DiskCacheStrategy.NONE)
         } else if (bean.path is File || bean.path is Int || bean.path is ByteArray || bean.path is Bitmap) {
             this.diskCacheStrategy(DiskCacheStrategy.NONE)// 资源文件、本地手机存储的文件、byte数组和Bitmap不需要进行磁盘缓存
-        } else {// 其他情况根据自定义缓存策略设置
-            this.diskCacheStrategy(bean.diskCacheStrategy)
+        } else {// 其他情况使用自动策略
+            this.diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
         }
 
         if (bean.widthPx > 0 && bean.heightPx > 0) {

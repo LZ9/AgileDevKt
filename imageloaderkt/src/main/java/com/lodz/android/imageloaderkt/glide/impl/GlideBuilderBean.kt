@@ -40,7 +40,7 @@ class GlideBuilderBean {
     /** 保存到内存 */
     var saveToMemoryCache = true
     /** 磁盘缓存策略 */
-    var diskCacheStrategy: DiskCacheStrategy = DiskCacheStrategy.AUTOMATIC
+    var diskCacheStrategy: DiskCacheStrategy? = null
     /** 居中裁切 */
     var centerCrop = false
     /** 居中自适应 */
