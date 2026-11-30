@@ -161,3 +161,6 @@ public static java.lang.String TABLENAME;
 -keepattributes Signature
 -keepattributes *Annotation*
 -keep class sun.misc.Unsafe { *; }
+# TypeReference 通过反射读取匿名子类的泛型父类签名。
+-keep,allowshrinking,allowobfuscation class com.fasterxml.jackson.core.type.TypeReference
+-keep,allowshrinking,allowobfuscation class * extends com.fasterxml.jackson.core.type.TypeReference
